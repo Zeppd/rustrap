@@ -1,0 +1,23 @@
+[package]
+name = "corestrap-native"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[lib]
+name = "corestrap_native"
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+corestrap-downloader = { path = "../corestrap-downloader" }
+corestrap-fastflags = { path = "../corestrap-fastflags" }
+corestrap-activity = { path = "../corestrap-activity" }
+corestrap-rpc = { path = "../corestrap-rpc" }
+corestrap-updater = { path = "../corestrap-updater" }
+corestrap-deployment = { path = "../corestrap-deployment" }
+corestrap-files = { path = "../corestrap-files" }
+corestrap-roblox-api = { path = "../corestrap-roblox-api" }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tokio = { version = "1", features = ["rt-multi-thread"] }
+reqwest = { version = "0.12", default-features = false }

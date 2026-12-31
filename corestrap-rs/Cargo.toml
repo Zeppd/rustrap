@@ -1,0 +1,25 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/corestrap-downloader",
+    "crates/corestrap-fastflags",
+    "crates/corestrap-activity",
+    "crates/corestrap-rpc",
+    "crates/corestrap-updater",
+    "crates/corestrap-deployment",
+    "crates/corestrap-files",
+    "crates/corestrap-roblox-api",
+    "crates/corestrap-native",
+    "crates/rustrap-app",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+
+[profile.release]
+opt-level = "s"
+lto = "thin"
+codegen-units = 1
+strip = "symbols"

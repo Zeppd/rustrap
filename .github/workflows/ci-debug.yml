@@ -1,0 +1,43 @@
+name: CI (Debug)
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+    - uses: actions/checkout@v6
+
+    - uses: dtolnay/rust-toolchain@stable
+      with:
+        targets: x86_64-pc-windows-msvc
+
+    - name: Cache Cargo dependencies and target
+      uses: actions/cache@v6
+      with:
+        path: |
+          ~/.cargo/registry/index/
+          ~/.cargo/registry/cache/
+          ~/.cargo/git/db/
+          corestrap-rs/target/
+        key: ${{ runner.os }}-cargo-debug-${{ hashFiles('corestrap-rs/Cargo.lock') }}
+        restore-keys: |
+          ${{ runner.os }}-cargo-debug-
+
+    - name: Test Rust workspace
+      run: cargo test --manifest-path corestrap-rs/Cargo.toml --workspace
+
+    - name: Build Rustrap.exe (Debug)
+      run: cargo build --manifest-path corestrap-rs/Cargo.toml --target x86_64-pc-windows-msvc --bin Rustrap
+
+    - name: List outputs
+      run: Get-ChildItem corestrap-rs/target/x86_64-pc-windows-msvc/debug/Rustrap.exe
+
+    - name: Upload Artifact
+      uses: actions/upload-artifact@v7
+      with:
+        name: Rustrap (Debug) (${{ github.sha }})
+        path: corestrap-rs/target/x86_64-pc-windows-msvc/debug/Rustrap.exe

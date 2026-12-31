@@ -1,0 +1,16 @@
+pub mod assets;
+pub mod bootstrapper;
+pub mod config;
+pub mod dialogs;
+pub mod fastflags_ui;
+pub mod i18n;
+pub mod installer;
+pub mod mods;
+pub mod paths;
+pub mod session;
+pub mod shortcuts;
+pub mod state;
+pub mod theme;
+pub mod tray;
+pub mod ui;
+pub mod watcher;
